@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang='en'><head>
+<meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Admin • MeMetrics</title>
+<link rel='stylesheet' href='styles.css'>
+</head><body>
+<main class='shell narrow'>
+  <div class='card'><h2>Admin • Verify Achievements</h2>
+    <div class='form-row'><input id='secret' placeholder='Admin secret (default: letmein)' /></div>
+    <button id='loadPend' class='btn'>Load pending</button>
+  </div>
+  <div id='pendList' class='list'></div>
+</main>
+<script>window.API_BASE='http://127.0.0.1:8000';</script>
+<script src='admin.js'></script>
+</body></html>

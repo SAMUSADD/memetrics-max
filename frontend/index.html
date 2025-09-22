@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang='en'><head>
+<meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>MeMetrics • Flagship v4 MAX FULL</title>
+<link rel='stylesheet' href='styles.css'>
+</head><body>
+<div id='splash' class='splash'><div class='logo morph'>Me<span>Metrics</span> ✦</div><div class='tag'>Dignity Value Index for everyone</div><div class='spinner'></div></div>
+
+<header class='top'><div class='brand'>MeMetrics</div>
+<div class='toolbar'>
+  <div class='kpis'><span>&lt;20ms</span><span>Response latency</span><span>99.9%</span><span>Prototype uptime</span><span id='kpiScore'>DVI 0</span><span>Current user score</span></div>
+  <div class='actions'>
+    <select id='regionSelect' class='select'><option>Global</option><option>Europe</option><option>MENA</option><option>Americas</option><option>Asia</option></select>
+    <button id='investorMode' class='btn ghost'>Investor Mode</button>
+    <button id='themeToggle' class='icon-btn'>🌞</button>
+    <a href='admin.html' class='btn ghost'>Admin</a>
+    <button id='signinBtn' class='btn ghost'>Sign in</button>
+  </div>
+</div></header>
+
+<div class='fx-wrap'><div class='blob b1'></div><div class='blob b2'></div><div class='blob b3'></div><canvas id='particles'></canvas><canvas id='waves'></canvas></div>
+
+<main class='shell'>
+  <section id='feed' class='panel visible'>
+    <div class='content-wide'>
+      <div class='card composer ripple'><div class='row'><div class='avatar' id='composerAvatar'></div>
+        <div class='grow'>
+          <textarea id='postText' placeholder='Share a milestone, ask for help, or showcase a project…'></textarea>
+          <div class='row space'>
+            <div class='left'>
+              <input type='file' id='photoInput' accept='image/*' multiple hidden>
+              <button id='addPhotoBtn' class='btn outline small'>+ Add photos</button>
+              <button class='btn ghost small' id='pullDviBtn'>Pull my DVI</button>
+            </div>
+            <button id='postBtn' class='btn small'>Post</button>
+          </div>
+          <div id='thumbs' class='thumbs'></div>
+        </div></div></div>
+      <div id='feedSkeleton' class='skeleton-list'></div>
+      <div id='feedList' class='timeline'></div>
+      <button id='loadMore' class='btn outline small center'>Load more</button>
+    </div>
+  </section>
+
+  <section id='profile' class='panel'>
+    <div class='grid two'>
+      <aside class='sidebar'>
+        <div class='card user-card ripple'><div class='avatar big' id='profileAvatar'></div>
+          <div class='user-meta'><div class='name' id='profileName'>You</div><div class='muted' id='profileRegion'>—</div></div>
+          <div class='upload'><input type='file' id='avatarInput' accept='image/*' hidden><button id='changeAvatar' class='btn outline small'>Change photo</button></div>
+        </div>
+        <div class='card ach-card ripple'><div class='row space'><h3>Achievements</h3><button id='addAchBtn' class='btn small'>+ Add</button></div><div id='achList' class='ach-list'></div></div>
+      </aside>
+      <div class='content'>
+        <div class='card ripple'><h2>Your DVI</h2><div class='gauge-wrap'>
+          <svg viewBox='0 0 36 36' class='circular-chart'><path class='circle-bg' d='M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831'/><path class='circle' id='profileCircle' stroke-dasharray='0,100' d='M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831'/></svg>
+          <div class='gauge-meta'><div class='dvi-big' id='dviBig'>520</div><div class='dvi-label'>DVI (0–900)</div><div class='dvi-sub' id='dviGrade'>D · Developing</div><div class='note' id='tierNote'>Tier: Developing</div></div></div></div>
+        <div class='card ripple'><h2>Highlights</h2><ul class='bullets'><li><b>Certifications:</b> 1 course could add ~+25 DVI.</li><li><b>Projects:</b> ship a small user‑facing feature.</li><li><b>Consistency:</b> daily reps > occasional marathons.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id='improve' class='panel'>
+    <div class='card ripple'><h2>Improve your DVI</h2>
+      <div class='improve-grid'>
+        <div>
+          <div class='sliders'>
+            <div class='slider'><label>Skills <span id='skillsVal'>50</span></label><input id='skills' type='range' min='0' max='100' value='50'></div>
+            <div class='slider'><label>Projects <span id='projectsVal'>50</span></label><input id='projects' type='range' min='0' max='100' value='50'></div>
+            <div class='slider'><label>Certifications <span id='certificationsVal'>50</span></label><input id='certifications' type='range' min='0' max='100' value='50'></div>
+            <div class='slider'><label>Finance <span id='financeVal'>50</span></label><input id='finance' type='range' min='0' max='100' value='50'></div>
+            <div class='slider'><label>Resilience <span id='resilienceVal'>50</span></label><input id='resilience' type='range' min='0' max='100' value='50'></div>
+          </div>
+          <div class='improve-actions'><button id='calcBtn' class='btn'>Calculate DVI</button><button id='planBtn' class='btn outline'>Generate +50 Plan</button></div>
+        </div>
+        <div>
+          <div class='gauge-inline'><svg viewBox='0 0 36 36' class='circular-chart small'><path class='circle-bg' d='M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831'/><path class='circle' id='inlineCircle' stroke-dasharray='50,100' d='M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831'/></svg><div class='dvi-inline' id='dviInline'>520</div></div>
+          <div id='breakdown' class='breakdown'></div>
+          <div id='adviceList' class='advice'></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id='opportunities' class='panel'><div class='grid cards-2' id='oppsList'></div></section>
+</main>
+
+<nav class='appbar'>
+  <button data-tab='feed' class='tab active'><span>Feed</span></button>
+  <button data-tab='profile' class='tab'><span>Profile</span></button>
+  <button id='mitraOpen' class='fab'>✦</button>
+  <button data-tab='opportunities' class='tab'><span>Opps</span></button>
+  <button data-tab='improve' class='tab'><span>Improve</span></button>
+</nav>
+
+<div id='mitraModal' class='modal hidden'><div class='modal-content'>
+  <div class='modal-header'><div class='title'>Mitra ✦</div><button id='mitraClose' class='close'>×</button></div>
+  <div class='mitra-quick'><button class='chip' data-intent='plan50'>+50 Plan</button><button class='chip' data-intent='match'>Match Opps</button><button class='chip' data-intent='resume'>Resume Summary</button><button class='chip' data-intent='tips'>Tips</button></div>
+  <div id='mitraLog' class='mitra-log'></div>
+  <div class='mitra-input'><input id='mitraMsg' placeholder='Ask anything…'><button id='mitraSend'>Send</button></div>
+</div></div>
+
+<div id='authModal' class='modal hidden'><div class='modal-content'>
+  <div class='modal-header'><div class='title'>Sign in / Create account</div><button id='authClose' class='close'>×</button></div>
+  <div class='auth-steps'>
+    <div class='step' id='step1'><div class='form-row'><input id='nameInput' placeholder='Full name'></div><div class='form-row'><input id='emailInput' placeholder='Email'></div><div class='form-row'><select id='regionInput' class='select'><option>Global</option><option>Europe</option><option>MENA</option><option>Americas</option><option>Asia</option></select></div><button id='startAuth' class='btn'>Continue</button></div>
+    <div class='step hidden' id='step2'><h3>Document verification</h3><input type='file' id='docFile' accept='image/*,.pdf'><button id='uploadDoc' class='btn'>Upload document</button><div id='docStatus' class='note'></div></div>
+    <div class='step hidden' id='step3'><h3>Liveness (selfie video)</h3><input type='file' id='vidFile' accept='video/*'><button id='uploadVid' class='btn'>Upload video</button><div id='vidStatus' class='note'></div></div>
+    <div class='step hidden' id='step4'><h3>All set!</h3><div id='finalStatus' class='note'></div><button id='finishAuth' class='btn'>Finish</button></div>
+  </div>
+</div></div>
+
+<div id='achModal' class='modal hidden'><div class='modal-content'><div class='modal-header'><div class='title'>Add achievement</div><button id='achClose' class='close'>×</button></div>
+  <div class='auth-steps'><div class='form-row'><input id='achTitle' placeholder='Title (e.g., AWS Certified)'></div><div class='form-row'><input id='achDesc' placeholder='Description'></div><div class='form-row'><input type='file' id='achFile'></div><button id='saveAch' class='btn'>Submit for verification</button></div>
+</div></div>
+
+<div id='lightbox' class='lightbox hidden'><button id='lbClose' class='lb-close'>×</button><button id='lbPrev' class='lb-nav prev'>‹</button><img id='lbImg'><button id='lbNext' class='lb-nav next'>›</button></div>
+<canvas id='confetti' class='confetti'></canvas>
+
+<script>window.API_BASE='http://127.0.0.1:8000';</script>
+<script src='app.js'></script>
+</body></html>
